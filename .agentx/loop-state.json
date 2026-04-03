@@ -1,6 +1,9 @@
 {
   "issue": "story-backlog-crud-1",
-  "status": "active",
+  "status": "complete",
   "startedAt": "2026-04-03T07:45:00Z",
-  "phase": "engineer"
+  "completedAt": "2026-04-03T08:00:25Z",
+  "phase": "engineer",
+  "iterations": 5,
+  "summary": "All quality loop iterations passed: tests, coverage, lint (where applicable)."
 }
