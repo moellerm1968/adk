@@ -230,7 +230,8 @@ export function validateIntent(
 
   const payload = intentSchemas[intent.type].parse(intent.payload);
 
-  if (intent.type !== "create_sprint" && readModels.sprint.currentSprintId === null) {
+  // Only require a sprint when the intent maps to a ceremony (those are sprint-scoped).
+  if (ceremonyType && readModels.sprint.currentSprintId === null) {
     throw new ValidationError("Create a sprint before executing ceremony intents");
   }
 
