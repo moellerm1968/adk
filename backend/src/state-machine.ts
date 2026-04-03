@@ -230,12 +230,13 @@ export function validateIntent(
 
   const payload = intentSchemas[intent.type].parse(intent.payload);
 
+  const ceremonyType = ceremonyByIntent[intent.type];
+
   // Only require a sprint when the intent maps to a ceremony (those are sprint-scoped).
   if (ceremonyType && readModels.sprint.currentSprintId === null) {
     throw new ValidationError("Create a sprint before executing ceremony intents");
   }
 
-  const ceremonyType = ceremonyByIntent[intent.type];
   if (ceremonyType) {
     const currentStatus = readModels.ceremony[ceremonyType].status;
     const nextStatus = transitions[ceremonyType][currentStatus]?.[intent.type];
