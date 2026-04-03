@@ -72,3 +72,38 @@ describe("validateIntent", () => {
     ).toThrowError(ValidationError);
   });
 });
+
+it("enforces story status transitions", () => {
+  let state = createInitialReadModels(team);
+  // create a story
+  const create = validateIntent(state, productOwner, {
+    type: "create_story",
+    payload: { storyId: "s-1", title: "S1", description: "d", priority: 1 }
+  });
+  state = applyEvent(state, create);
+  expect(state.backlog.stories.find((s) => s.storyId === "s-1")?.status).toBe("backlog");
+
+  // valid transition: backlog -> ready
+  const toReady = validateIntent(state, productOwner, {
+    type: "update_story",
+    payload: { storyId: "s-1", status: "ready" }
+  });
+  state = applyEvent(state, toReady);
+  expect(state.backlog.stories.find((s) => s.storyId === "s-1")?.status).toBe("ready");
+
+  // valid transition: ready -> in_progress
+  const toInProgress = validateIntent(state, productOwner, {
+    type: "update_story",
+    payload: { storyId: "s-1", status: "in_progress" }
+  });
+  state = applyEvent(state, toInProgress);
+  expect(state.backlog.stories.find((s) => s.storyId === "s-1")?.status).toBe("in_progress");
+
+  // invalid transition: in_progress -> ready (should fail)
+  expect(() =>
+    validateIntent(state, productOwner, {
+      type: "update_story",
+      payload: { storyId: "s-1", status: "ready" }
+    })
+  ).toThrowError(ValidationError);
+});
