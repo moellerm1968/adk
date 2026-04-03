@@ -1,0 +1,57 @@
+name: Release Package
+
+on:
+  push:
+    tags:
+      - v*
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+
+      - name: Set up Node.js
+        uses: actions/setup-node@1d0ff469b7ec7b3cb9d8673fde0c81c44821de2a
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build workspaces
+        run: npm run build
+
+      - name: Assemble deployment bundle
+        run: |
+          mkdir -p deploy-bundle/backend
+          mkdir -p deploy-bundle/frontend
+          mkdir -p deploy-bundle/config
+          cp -R backend/dist deploy-bundle/backend/dist
+          cp backend/package.json deploy-bundle/backend/package.json
+          cp -R frontend/dist deploy-bundle/frontend/dist
+          cp frontend/package.json deploy-bundle/frontend/package.json
+          cp package.json deploy-bundle/package.json
+          cp package-lock.json deploy-bundle/package-lock.json
+          cp config/scrum.json deploy-bundle/config/scrum.json
+          tar -czf scrumflow-deploy-${{ github.ref_name }}.tar.gz deploy-bundle
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scrumflow-deploy-${{ github.ref_name }}
+          path: scrumflow-deploy-${{ github.ref_name }}.tar.gz
+          if-no-files-found: error
+          retention-days: 14

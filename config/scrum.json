@@ -1,0 +1,44 @@
+{
+  "teamName": "Local Scrum Team",
+  "sprintLengthDays": 14,
+  "roles": [
+    "po",
+    "sm",
+    "lead-dev",
+    "dev",
+    "devops",
+    "tester"
+  ],
+  "members": [
+    {
+      "id": "po-1",
+      "name": "Product Owner",
+      "role": "po"
+    },
+    {
+      "id": "sm-1",
+      "name": "Scrum Master",
+      "role": "sm"
+    },
+    {
+      "id": "lead-1",
+      "name": "Lead Developer",
+      "role": "lead-dev"
+    },
+    {
+      "id": "dev-1",
+      "name": "Full Stack Developer",
+      "role": "dev"
+    },
+    {
+      "id": "devops-1",
+      "name": "DevOps Engineer",
+      "role": "devops"
+    },
+    {
+      "id": "tester-1",
+      "name": "Tester",
+      "role": "tester"
+    }
+  ]
+}

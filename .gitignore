@@ -1,0 +1,13 @@
+
+
+# --- AgentX (auto-generated, do not edit this block) ---
+# AgentX runtime state
+.agentx/
+# --- /AgentX ---
+node_modules/
+dist/
+coverage/
+scrumflow-data/
+frontend/dist/
+backend/dist/
+
