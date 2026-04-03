@@ -1,0 +1,9 @@
+{
+  "provider": "local",
+  "integration": "local",
+  "mode": "local",
+  "enforceIssues": false,
+  "nextIssueNumber": 1,
+  "created": "2026-04-02T12:28:30.631Z",
+  "updatedAt": "2026-04-02T12:28:30.631Z"
+}

@@ -1,0 +1,15 @@
+{
+  "issue": "story-backlog-crud-1",
+  "from": "engineer",
+  "to": "reviewer",
+  "artifacts": [
+    "docs/artifacts/prd/PRD-scrumflow-epic-1.md",
+    "docs/artifacts/adr/ADR-backlog-crud-1.md",
+    "docs/artifacts/specs/SPEC-backlog-crud-1.md",
+    "docs/artifacts/reviews/REVIEW-story-backlog-crud-1.md",
+    "backend/src",
+    "backend/tests"
+  ],
+  "status": "ready_for_review",
+  "createdAt": "2026-04-03T07:45:00Z"
+}
